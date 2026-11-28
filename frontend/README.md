@@ -38,3 +38,16 @@ npm run api
 
 # Terminal 2: Pornire aplicație React
 npm run dev
+
+# Pepinieră & Magazin de Bonsai și Plante Exotice
+
+## Stage 9: own backend
+json-server is gone. The API is an Express server in backend/, with REST routes, server side validation and CORS. Data is still kept in memory and resets on restart.
+
+## How to run
+cd backend && npm install && npm run dev
+cd frontend && npm install && npm run dev
+
+## Status
+- [x] Stage 9: own backend with Express
+
