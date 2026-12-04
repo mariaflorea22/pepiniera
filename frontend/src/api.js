@@ -34,3 +34,7 @@ export function updateTask(id, changes) {
 export function deleteTask(id) {
   return request(`/tasks/${id}`, { method: "DELETE" });
 }
+
+export function fetchCategorii() {
+  return request("/categorii");
+}

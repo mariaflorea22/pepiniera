@@ -1,26 +1,42 @@
 import { useEffect, useState } from "react";
 import TaskList from "../components/TaskList.jsx";
 import TaskForm from "../components/TaskForm.jsx";
-import { createTask, deleteTask, fetchTasks, updateTask } from "../api.js";
+import {
+  createTask,
+  deleteTask,
+  fetchCategorii,
+  fetchTasks,
+  updateTask,
+} from "../api.js";
 import styles from "./TaskuriPage.module.css";
 
 export default function TaskuriPage() {
   const [taskuri, setTaskuri] = useState([]);
+  const [categorii, setCategorii] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let ignore = false;
+
     async function load() {
       try {
-        const data = await fetchTasks();
-        if (!ignore) setTaskuri(data);
+        // cele două cereri pleacă în paralel
+        const [dateTaskuri, dateCategorii] = await Promise.all([
+          fetchTasks(),
+          fetchCategorii(),
+        ]);
+        if (!ignore) {
+          setTaskuri(dateTaskuri);
+          setCategorii(dateCategorii);
+        }
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
         if (!ignore) setLoading(false);
       }
     }
+
     load();
     return () => {
       ignore = true;
@@ -29,7 +45,7 @@ export default function TaskuriPage() {
 
   async function handleAdd(task) {
     const creat = await createTask(task);
-    setTaskuri((prev) => [...prev, creat]);
+    setTaskuri((prev) => [creat, ...prev]); // cele mai noi primele, ca la server
   }
 
   async function handleToggle(id) {
@@ -57,7 +73,7 @@ export default function TaskuriPage() {
     <div className={styles.grid}>
       <section className="panel">
         <h2>Adaugă plantă</h2>
-        <TaskForm onAdd={handleAdd} />
+        <TaskForm categorii={categorii} onSubmit={handleAdd} />
       </section>
       <section className="panel">
         <h2>Plantele Mele</h2>

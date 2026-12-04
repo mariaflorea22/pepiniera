@@ -77,8 +77,28 @@ npm run dev
 | S9-R6 | README Stage 9 section + AI log completed | `README.md`, `ai-log/etapa-09.md` | read |
 | S9-R7 | Commit `Stage 9: ...` pushed to GitHub | Git history | commit history |
 
+## Stage 10: MariaDB and full CRUD
+MariaDB runs in Docker (`mariadb:11.4`). Data lives in three tables (`users`, `categorii`, `tasks`) with foreign keys, parameterized queries (`?`), and a `LEFT JOIN` that brings the category name with every plant item. Editing and deleting are also available on the detail page.
+
+### How to run
+```bash
+cp .env.example .env
+cp backend/.env.example backend/.env
+docker compose up -d
+
+# Terminal 1: Backend
+cd backend
+npm install
+npm run dev
+
+# Terminal 2: Frontend
+cd frontend
+npm install
+npm run dev
+```
+
 ## Status
 - [x] Stage 9: own backend with Express
-- [ ] Stage 10: MariaDB and full CRUD
+- [x] Stage 10: MariaDB and full CRUD
 - [ ] Stage 11: authentication with JWT
 

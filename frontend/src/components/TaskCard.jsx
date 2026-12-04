@@ -24,6 +24,9 @@ export default function TaskCard({ task, onToggle, onDelete }) {
           <span className={`badge badge-${task.prioritate}`}>
             Dificultate {ETICHETE_PRIORITATE[task.prioritate]}
           </span>
+          {task.categorie_nume && (
+            <span className={styles.categorie}>{task.categorie_nume}</span>
+          )}
         </div>
       </div>
       <button
