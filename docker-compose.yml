@@ -1,7 +1,3 @@
-# Baza de date pentru dezvoltare.
-# Pornire:   docker compose up -d
-# Oprire:    docker compose down
-# Resetare:  docker compose down -v (șterge datele și rulează din nou schema.sql)
 services:
   db:
     image: mariadb:11.4
@@ -15,9 +11,7 @@ services:
     ports:
       - "${DB_PORT:-3306}:3306"
     volumes:
-      # datele rămân aici între reporniri
       - db_data:/var/lib/mysql
-      # rulează o singură dată, la prima pornire, cât timp volumul e gol
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
