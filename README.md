@@ -97,8 +97,19 @@ npm install
 npm run dev
 ```
 
+| ID | Requirement | Where | How to check |
+| --- | --- | --- | --- |
+| S10-R1 | Three tables with primary and foreign keys | [database/schema.sql#L17-L43](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/database/schema.sql#L17-L43) | read |
+| S10-R2 | Data survives server and container restart | [docker-compose.yml#L17-L29](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/docker-compose.yml#L17-L29) | restart, refresh |
+| S10-R3 | List shows the category name via JOIN | [backend/src/routes/tasks.js#L11-L16](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/backend/src/routes/tasks.js#L11-L16) | open the list |
+| S10-R4 | Add, edit, toggle, delete from the UI | [TaskDetaliuPage.jsx#L38-L135](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/frontend/src/pages/TaskDetaliuPage.jsx#L38-L135) | try each |
+| S10-R5 | No SQL built from client values (all queries use `?`) | [backend/src/routes/tasks.js#L23-L109](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/backend/src/routes/tasks.js#L23-L109) | search for `${` in queries |
+| S10-R6 | `.env` not on GitHub, app user is not root | [.gitignore](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/.gitignore), [backend/.env.example](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/backend/.env.example) | repo file list |
+| S10-R7 | `compose up` starts the DB, `down -v` resets it | [docker-compose.yml](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/docker-compose.yml) | run both |
+| S10-R8 | README Stage 10 section + AI log | [README.md](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/README.md), [ai-log/etapa-10.md](https://github.com/mariaflorea22/pepiniera/blob/8bda0490707f95f920949ebdb56a01ced2c7f763/ai-log/etapa-10.md) | read |
+| S10-R9 | Commit `Stage 10` pushed | [8bda049](https://github.com/mariaflorea22/pepiniera/commit/8bda0490707f95f920949ebdb56a01ced2c7f763) | commit history |
+
 ## Status
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
 - [ ] Stage 11: authentication with JWT
-
