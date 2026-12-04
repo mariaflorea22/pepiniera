@@ -1,8 +1,3 @@
--- Schema Pepinieră, Etapa 10
--- Rulează automat la prima pornire a containerului de MariaDB
--- (montat în /docker-entrypoint-initdb.d prin docker-compose.yml)
-
--- Fără această linie, diacriticele se pot salva greșit
 SET NAMES utf8mb4;
 
 CREATE DATABASE IF NOT EXISTS pepiniera
