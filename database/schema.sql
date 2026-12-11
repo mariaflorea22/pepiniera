@@ -1,9 +1,9 @@
 SET NAMES utf8mb4;
 
-CREATE DATABASE IF NOT EXISTS pepiniera
+CREATE DATABASE IF NOT EXISTS pepiniere
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-USE pepiniera;
+USE pepiniere;
 
 DROP TABLE IF EXISTS tasks;
 DROP TABLE IF EXISTS categorii;
@@ -43,12 +43,15 @@ INSERT INTO categorii (nume) VALUES
   ('Bonsai de exterior'),
   ('Plante exotice');
 
--- Etapa 10: utilizator demo; autentificarea vine în Etapa 11 (parola nu este folosită încă)
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@pepiniera.local', 'not-set-until-s11');
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@pepiniere.local',
+   '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC'),
+  (2, 'Bogdan Demo', 'bogdan@pepiniere.local',
+   '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC');
 
 INSERT INTO tasks (user_id, categorie_id, titlu, gata, prioritate) VALUES
-  (1, 1, 'Ficus Retusa 12 ani', FALSE, 'mare'),
-  (1, 2, 'Pinus Thunbergii (Pin Negru Japonez)', TRUE, 'medie'),
-  (1, 3, 'Monstera Thai Constellation', FALSE, 'mica'),
-  (1, NULL, 'Plantă fără categorie', FALSE, 'medie');
+  (1, 1, 'Ficus Retusa 12 ani', FALSE, 'medie'),
+  (1, 2, 'Pinus Thunbergii (Pin Negru Japonez)', TRUE, 'mare'),
+  (1, 2, 'Acer Palmatum (Arțar Japonez)', FALSE, 'medie'),
+  (2, 3, 'Udat și fertilizat Juniperus', FALSE, 'mare'),
+  (2, NULL, 'Bonsai fără categorie', FALSE, 'medie');

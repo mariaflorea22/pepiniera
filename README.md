@@ -96,7 +96,10 @@ cd frontend
 npm install
 npm run dev
 ```
+## Stage 11: authentication
 
-## Status
-- [x] Stage 9: own backend with Express
+Register and login with hashed passwords (`bcrypt`) and JWT. Every item belongs to a user, and `user_id` always comes from the verified token (`req.user.id`), never from the request body. Demo accounts: `ana@pepiniere.local` and `bogdan@pepiniere.local`, password `parola123`.
+
+### Status
 - [x] Stage 10: MariaDB and full CRUD
+- [x] Stage 11: authentication with JWT
